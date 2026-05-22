@@ -1,0 +1,39 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+.birthday-body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: radial-gradient(circle at center, #0e0720 0%, #03010a 100%);
+    min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    color: #f8fafc; padding: 24px; overflow: hidden; position: relative;
+}
+.glow-orb { position: absolute; width: 450px; height: 450px; border-radius: 50%; filter: blur(140px); opacity: 0.3; pointer-events: none; }
+.active-one { top: -10%; left: -10%; background: #6366f1; }
+.active-two { bottom: -10%; right: -10%; background: #a855f7; }
+
+.wrapper { width: 100%; max-width: 520px; z-index: 10; }
+.birthday-card {
+    background: rgba(18, 12, 38, 0.5); backdrop-filter: blur(24px); border: 1px solid rgba(168, 85, 247, 0.2);
+    border-radius: 32px; padding: 45px 30px; text-align: center;
+    box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5), 0 0 40px rgba(99,102,241,0.15);
+    animation: scaleCard 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes scaleCard { 0% { opacity: 0; transform: scale(0.92) translateY(20px); } 100% { opacity: 1; transform: scale(1) translateY(0); } }
+
+.event-badge {
+    display: inline-block; padding: 6px 16px; background: rgba(168, 85, 247, 0.1);
+    border: 1px solid rgba(168, 85, 247, 0.3); border-radius: 20px; font-size: 11px;
+    font-weight: 600; color: #c084fc; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 24px;
+}
+.profile-frame { width: 120px; height: 120px; margin: 0 auto 20px; border-radius: 50%; overflow: hidden; border: 3px solid #a855f7; box-shadow: 0 0 20px rgba(168,85,247,0.4); }
+.profile-frame img { width: 100%; height: 100%; object-fit: cover; }
+.cake-icon-animation { font-size: 54px; margin-bottom: 16px; animation: bobbing 2.5s ease-in-out infinite; }
+@keyframes bobbing { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-8px) scale(1.05); } }
+
+.title-heading { font-family: 'Space Grotesk', sans-serif; font-size: 32px; font-weight: 700; color: #fff; margin-bottom: 14px; }
+.message-body { font-size: 16px; color: #cbd5e1; line-height: 1.6; font-style: italic; margin-bottom: 32px; }
+.action-btn {
+    background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%); color: #fff;
+    font-weight: 600; border: none; padding: 16px 32px; border-radius: 14px; cursor: pointer;
+    font-size: 14px; transition: all 0.3s; box-shadow: 0 10px 20px -5px rgba(99,102,241,0.4);
+}
+.action-btn:hover { transform: translateY(-2px); box-shadow: 0 15px 25px -5px rgba(99,102,241,0.6); filter: brightness(1.1); }
+.hidden-view { display: none !important; }

@@ -1,0 +1,26 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+.sorry-body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: radial-gradient(circle at center, #1a050b 0%, #050002 100%);
+    min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    color: #f8fafc; padding: 24px; overflow: hidden; position: relative;
+}
+.apology-glow { position: absolute; width: 500px; height: 500px; background: rgba(244, 63, 94, 0.06); border-radius: 50%; filter: blur(130px); pointer-events: none; }
+
+.wrapper { width: 100%; max-width: 480px; z-index: 10; }
+.sorry-card {
+    background: rgba(20, 8, 12, 0.5); backdrop-filter: blur(24px); border: 1px solid rgba(244, 63, 94, 0.2);
+    border-radius: 28px; padding: 40px 24px; text-align: center;
+    box-shadow: 0 25px 50px -12px rgba(0,0,0,0.6), 0 0 40px rgba(244,63,94,0.1);
+}
+.gif-container-box { width: 100%; height: 160px; display: flex; justify-content: center; align-items: center; margin-bottom: 20px; }
+.gif-container-box img { max-height: 100%; object-fit: contain; }
+
+.title-heading { font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 700; margin-bottom: 12px; }
+.message-body { font-size: 15px; color: #94a3b8; line-height: 1.6; font-style: italic; margin-bottom: 28px; }
+
+.action-control-group { display: flex; justify-content: center; align-items: center; gap: 16px; min-height: 50px; }
+.btn-flavor { padding: 14px 32px; font-size: 14px; font-weight: 600; border: none; border-radius: 12px; cursor: pointer; transition: transform 0.1s ease; }
+.yes-accent { background: #10b981; color: white; box-shadow: 0 4px 14px rgba(16,185,129,0.3); }
+.yes-accent:hover { transform: scale(1.04); }
+.no-accent { background: #ef4444; color: white; }

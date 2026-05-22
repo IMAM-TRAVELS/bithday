@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Celebration Workspace! ✨</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="birthday.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body class="birthday-body">
+    <div class="glow-orb active-one"></div>
+    <div class="glow-orb active-two"></div>
+
+    <div id="global-loader" class="global-loader logic-hidden">
+        <div class="spinner-box">
+            <div class="configure-border-1"></div>
+            <div class="configure-border-2"></div>
+        </div>
+        <p class="loader-text" style="color: #c084fc;">Processing Greeting Vector...</p>
+    </div>
+
+    <div class="wrapper" style="width:100%; max-width:550px; z-index: 10;">
+
+        <div id="auth-screen" class="panel hidden-view glass-card text-center" style="background: rgba(18, 12, 38, 0.6); border-color: rgba(168, 85, 247, 0.2);">
+            <span class="event-badge" style="color: #ef4444; border-color: rgba(239, 68, 68, 0.3);">Protected Transmission</span>
+            <h2 class="title-heading" style="font-size: 24px; margin-bottom: 12px;">Authentication Required</h2>
+            <input type="password" id="vault-password" class="form-input text-center" placeholder="••••••••" style="max-width:320px; margin: 0 auto 20px; display:block; letter-spacing:4px;">
+            <button id="auth-verify-btn" class="btn-primary" style="background: linear-gradient(135deg, #a855f7 0%, #6366f1 100%);">Decrypt Stream</button>
+        </div>
+
+        <div id="form-screen" class="panel glass-card" style="background: rgba(18, 12, 38, 0.6); border-color: rgba(168, 85, 247, 0.2); padding: 35px 24px;">
+            <button onclick="window.location.href='index.html'" class="back-link" style="color: #c084fc; background: none; border:none; cursor:pointer; margin-bottom:15px; display:block;">← Back to Main Menu</button>
+            <h2 class="title-heading" style="font-size: 26px; text-align:left; margin-bottom:5px;">Setup Birthday Record</h2>
+            <p style="color:#a78bfa; font-size:13px; margin-bottom:25px;">Fill the configuration fields to establish a dynamic cloud link.</p>
+
+            <div class="form-group" style="margin-bottom: 18px;">
+                <label class="form-label" style="color:#cbd5e1; display:block; margin-bottom:6px; font-size:12px; font-weight:600;">Recipient Full Name</label>
+                <input type="text" id="input-name" class="form-input" placeholder="e.g., Sir Adnan" style="width:100%; background:rgba(255,255,255,0.03); border:1px solid rgba(168,85,247,0.2); color:#fff; padding:12px; border-radius:10px;">
+            </div>
+            <div class="form-group" style="margin-bottom: 18px;">
+                <label class="form-label" style="color:#cbd5e1; display:block; margin-bottom:6px; font-size:12px; font-weight:600;">Custom Message</label>
+                <textarea id="input-message" class="form-input" placeholder="Write birthday greetings..." style="width:100%; height:100px; background:rgba(255,255,255,0.03); border:1px solid rgba(168,85,247,0.2); color:#fff; padding:12px; border-radius:10px; resize:none;"></textarea>
+            </div>
+
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:15px; margin-bottom:18px;">
+                <div class="form-group">
+                    <label class="form-label" style="color:#cbd5e1; display:block; margin-bottom:6px; font-size:12px; font-weight:600;">Vault Key (Optional)</label>
+                    <input type="text" id="input-password" class="form-input" placeholder="Password" style="width:100%; background:rgba(255,255,255,0.03); border:1px solid rgba(168,85,247,0.2); color:#fff; padding:12px; border-radius:10px;">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" style="color:#cbd5e1; display:block; margin-bottom:6px; font-size:12px; font-weight:600;">Lifecycle Limit</label>
+                    <select id="input-expiry" class="form-input" style="width:100%; background:#120c26; border:1px solid rgba(168,85,247,0.2); color:#fff; padding:12px; border-radius:10px;">
+                        <option value="3600000">1 Hour</option>
+                        <option value="86400000" selected>1 Day</option>
+                        <option value="604800000">1 Week</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 24px;">
+                <label class="form-label" style="color:#cbd5e1; display:block; margin-bottom:6px; font-size:12px; font-weight:600;">Profile Image</label>
+                <div style="border: 1px dashed rgba(168,85,247,0.4); padding:15px; border-radius:10px; text-align:center; position:relative; background:rgba(255,255,255,0.01)">
+                    <input type="file" id="input-photo" accept="image/*" style="position:absolute; top:0; left:0; width:100%; height:100%; opacity:0; cursor:pointer;">
+                    <span id="file-status" style="font-size:12px; color:#cbd5e1;">Click to browse image partition</span>
+                </div>
+            </div>
+
+            <button id="submit-btn" class="btn-primary" style="width:100%; padding:14px; background:linear-gradient(135deg, #6366f1 0%, #a855f7 100%); border:none; border-radius:12px; color:#fff; font-weight:600; cursor:pointer;">Compile Birthday Link</button>
+
+            <div id="link-output-box" class="hidden-element" style="margin-top:20px; padding-top:15px; border-top:1px solid rgba(168,85,247,0.2);">
+                <label class="form-label" style="color: #c084fc; font-size:12px; display:block; margin-bottom:6px;">Generated Cloud Link:</label>
+                <div style="display:flex; gap:10px;">
+                    <input type="text" id="output-url" class="form-input" readonly style="flex:1; background:rgba(0,0,0,0.2); border:1px solid rgba(168,85,247,0.3); color:#fff; padding:10px; border-radius:8px; font-size:12px;">
+                    <button id="copy-btn" class="btn-secondary" style="padding:0 15px; background:rgba(168,85,247,0.1); border:1px solid rgba(168,85,247,0.3); color:#fff; border-radius:8px; cursor:pointer; font-size:12px;">Copy</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="display-screen" class="birthday-card hidden-view">
+            <span class="event-badge">✨ Live Event Timeline</span>
+            <div id="avatar-container" class="profile-frame hidden-view">
+                <img id="user-avatar" src="" alt="Birthday Star">
+            </div>
+            <div class="cake-icon-animation">🎂</div>
+            <h1 id="bday-title" class="title-heading">Happy Birthday!</h1>
+            <p id="bday-message" class="message-text">Message Content</p>
+            <button onclick="triggerConfettiRain()" class="btn-primary" style="margin-top:20px;">Re-fire Visual Burst</button>
+        </div>
+
+    </div>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+.achievement-body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: radial-gradient(circle at center, #041211 0%, #010404 100%);
+    min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    color: #f8fafc; padding: 24px; overflow: hidden; position: relative;
+}
+.matrix-glow { position: absolute; width: 450px; height: 450px; background: rgba(16, 185, 129, 0.05); border-radius: 50%; filter: blur(130px); pointer-events: none; top: 20%; left: 30%; }
+
+.wrapper { width: 100%; max-width: 520px; z-index: 10; }
+.achievement-card {
+    background: rgba(6, 18, 16, 0.55); backdrop-filter: blur(24px); border: 1px solid rgba(16, 185, 129, 0.2);
+    border-radius: 32px; padding: 45px 30px; text-align: center;
+    box-shadow: 0 25px 50px -12px rgba(0,0,0,0.6), 0 0 40px rgba(16,185,129,0.1);
+}
+.milestone-badge {
+    display: inline-block; padding: 6px 16px; background: rgba(16, 185, 129, 0.1);
+    border: 1px solid rgba(16, 185, 129, 0.3); border-radius: 20px; font-size: 11px;
+    font-weight: 600; color: #34d399; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 24px;
+}
+.profile-mask { width: 115px; height: 115px; margin: 0 auto 20px; border-radius: 50%; overflow: hidden; border: 3px solid #10b981; box-shadow: 0 0 20px rgba(16,185,129,0.3); }
+.profile-mask img { width: 100%; height: 100%; object-fit: cover; }
+.trophy-bounce { font-size: 54px; margin-bottom: 16px; animation: gentleBounce 2s infinite; }
+@keyframes gentleBounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+
+.title-heading { font-family: 'Space Grotesk', sans-serif; font-size: 30px; font-weight: 700; color: #fff; margin-bottom: 14px; }
+.message-body { font-size: 16px; color: #94a3b8; line-height: 1.6; font-style: italic; margin-bottom: 32px; }
+.celebrate-btn {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: #fff;
+    font-weight: 600; border: none; padding: 16px 32px; border-radius: 14px; cursor: pointer;
+    font-size: 14px; transition: all 0.3s; box-shadow: 0 8px 20px rgba(16,185,129,0.3);
+}
+.celebrate-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 24px rgba(16,185,129,0.5); filter: brightness(1.1); }
+.hidden-view { display: none !important; }
